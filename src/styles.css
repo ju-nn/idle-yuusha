@@ -2434,8 +2434,6 @@ button.primary:active:not(:disabled) {
 /* ===== Visual package 2: UI視覚化 + 宝箱シート (2026-10-26) ===== */
 .gameSprite { image-rendering: pixelated; image-rendering: crisp-edges; flex: none; }
 .gameSprite.silhouette { filter: brightness(0); opacity: .26; }
-.monsterThumb { display: block; flex: none; background-repeat: no-repeat; background-position: 0 0; image-rendering: pixelated; }
-.monsterThumb.silhouette { filter: brightness(0); opacity: .26; }
 .monsterArt { display: block; flex: none; object-fit: cover; border-radius: 8px; image-rendering: pixelated; }
 .monsterArt.silhouette { filter: brightness(0); opacity: .26; }
 .monsterArchive { display: flex; gap: 12px; align-items: flex-start; }

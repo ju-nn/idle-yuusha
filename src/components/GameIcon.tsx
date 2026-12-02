@@ -2,7 +2,6 @@ import { MONSTER_ART } from '../assets/monsterArt';
 
 const itemModules = import.meta.glob<string>('../assets/sprites/hero/item-*.png', { eager: true, query: '?url', import: 'default' });
 const equipModules = import.meta.glob<string>('../assets/sprites/hero/equip-*.png', { eager: true, query: '?url', import: 'default' });
-const monsterModules = import.meta.glob<string>('../assets/sprites/hero/monster-*.png', { eager: true, query: '?url', import: 'default' });
 
 function toMap(modules: Record<string, string>, prefix: string) {
   const map: Record<string, string> = {};
@@ -16,7 +15,6 @@ function toMap(modules: Record<string, string>, prefix: string) {
 
 export const ITEM_SPRITES = toMap(itemModules, 'item-');
 export const EQUIP_SPRITES = toMap(equipModules, 'equip-');
-export const MONSTER_SPRITES = toMap(monsterModules, 'monster-');
 
 export function ItemSprite({ id, size = 32, silhouette = false }: { id: string; size?: number; silhouette?: boolean }) {
   const src = ITEM_SPRITES[id] || ITEM_SPRITES.fallback;
@@ -31,13 +29,9 @@ export function EquipSprite({ baseId, size = 32 }: { baseId: string; size?: numb
 }
 
 export function MonsterThumb({ id, size = 48, silhouette = false }: { id: string; size?: number; silhouette?: boolean }) {
-  // 専用絵のあるモンスター（2026-11-09 時点ではボス4体）はイラストを優先する。
-  // 専用絵のないモンスターは従来通りプログラム生成スプライトのフォールバック。
+  // 2026-12-03 に全126体のモンスターへ専用絵が揃ったため、プログラム生成スプライトの
+  // フォールバックは撤去した。専用絵のみを使う（シルエット表示は CSS フィルターで維持）。
   const art = MONSTER_ART[id];
-  if (art) {
-    return <img className={`monsterArt ${silhouette ? 'silhouette' : ''}`} src={art} alt="" aria-hidden="true" width={size} height={size} style={{ width: size, height: size }} draggable={false} />;
-  }
-  const src = MONSTER_SPRITES[id];
-  if (!src) return null;
-  return <span className={`monsterThumb ${silhouette ? 'silhouette' : ''}`} aria-hidden="true" style={{ width: size, height: size, backgroundImage: `url(${src})`, backgroundSize: `${size * 2}px ${size}px` }} />;
+  if (!art) return null;
+  return <img className={`monsterArt ${silhouette ? 'silhouette' : ''}`} src={art} alt="" aria-hidden="true" width={size} height={size} style={{ width: size, height: size }} draggable={false} />;
 }

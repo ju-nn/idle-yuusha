@@ -10,10 +10,12 @@ import { MONSTER_ART_PART1 } from './monsterArtPart1';
 import { MONSTER_ART_PART2 } from './monsterArtPart2';
 import { MONSTER_ART_PART3 } from './monsterArtPart3';
 import { MONSTER_ART_PART4 } from './monsterArtPart4';
+import { MONSTER_ART_PART5 } from './monsterArtPart5';
 
 export const MONSTER_ART: Record<string, string> = {
   ...MONSTER_ART_PART1,
   ...MONSTER_ART_PART2,
   ...MONSTER_ART_PART3,
   ...MONSTER_ART_PART4,
+  ...MONSTER_ART_PART5,
 };
